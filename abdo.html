@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عبد الرحمن شحاته - منصة الذكاء الفكاهية</title>
+    <style>
+        :root {
+            --bg-color: #0d1117;
+            --sidebar-color: #161b22;
+            --chat-bg: #21262d;
+            --text-color: #c9d1d9;
+            --accent-color: #e91e63; /* لون وردي يناسب الطابع الجديد */
+            --accent-hover: #c2185b;
+            --user-msg: #1f6feb;
+            --bot-msg: #30363d;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* القائمة الجانبية */
+        .sidebar {
+            width: 280px;
+            background-color: var(--sidebar-color);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border-left: 1px solid #30363d;
+        }
+
+        .brand-name {
+            font-size: 1.3rem;
+            font-weight: bold;
+            text-align: center;
+            padding: 15px 0;
+            border-bottom: 2px solid var(--accent-color);
+            color: #fff;
+        }
+
+        .status-badge {
+            background: #4c1d24;
+            color: #ff8da1;
+            padding: 8px 10px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            text-align: center;
+            margin-top: 15px;
+            font-weight: bold;
+            border: 1px solid var(--accent-color);
+        }
+
+        .features-list {
+            margin-top: 20px;
+            list-style: none;
+        }
+
+        .features-list li {
+            padding: 12px;
+            margin-bottom: 8px;
+            background: #21262d;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            border: 1px solid #30363d;
+        }
+
+        .footer-credit {
+            font-size: 0.8rem;
+            text-align: center;
+            color: #8b949e;
+        }
+
+        /* منطقة المحادثة */
+        .main-chat {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background-color: var(--bg-color);
+        }
+
+        .chat-header {
+            padding: 20px;
+            background-color: var(--sidebar-color);
+            border-bottom: 1px solid #30363d;
+            text-align: center;
+        }
+
+        .chat-header h2 {
+            color: #fff;
+            font-size: 1.4rem;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 25px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .message {
+            max-width: 80%;
+            padding: 14px 18px;
+            border-radius: 12px;
+            line-height: 1.6;
+            font-size: 1rem;
+            white-space: pre-wrap;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .user-message {
+            background-color: var(--user-msg);
+            color: white;
+            align-self: flex-start;
+            border-bottom-right-radius: 2px;
+        }
+
+        .bot-message {
+            background-color: var(--bot-msg);
+            color: #f0f6fc;
+            align-self: flex-end;
+            border-bottom-left-radius: 2px;
+            border: 1px solid #484f58;
+        }
+
+        .typing-indicator {
+            align-self: flex-end;
+            background-color: var(--bot-msg);
+            color: #8b949e;
+            padding: 12px 18px;
+            border-radius: 12px;
+            font-style: italic;
+            border: 1px solid #484f58;
+        }
+
+        /* صندوق الكتابة */
+        .chat-input-container {
+            padding: 20px;
+            background-color: var(--sidebar-color);
+            border-top: 1px solid #30363d;
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 15px;
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            background-color: var(--chat-bg);
+            color: #fff;
+            font-size: 1rem;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .chat-input:focus {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 5px rgba(233, 30, 99, 0.5);
+        }
+
+        .send-btn {
+            padding: 0 28px;
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .send-btn:hover {
+            background-color: var(--accent-hover);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- القائمة الجانبية -->
+    <div class="sidebar">
+        <div>
+            <div class="brand-name">منصة عبد الرحمن شحاته</div>
+            <div class="status-badge">💃 وضع الرقص والترفيه نشط</div>
+            <ul class="features-list">
+                <li>🎵 إيقاعات حركية سريعة</li>
+                <li>💊 فرع الصيدلية الرئيسي</li>
+                <li>🕒 تحديث الردود كل ساعة</li>
+                <li>✨ أجواء استعراضية ممتعة</li>
+            </ul>
+        </div>
+        <div class="footer-credit">
+            تعديل وتطوير عبد الرحمن شحاته &copy; 2026
+        </div>
+    </div>
+
+    <!-- منطقة الشات والرد التلقائي الثابت -->
+    <div class="main-chat">
+        <div class="chat-header">
+            <h2>مساعد عبد الرحمن شحاته الساخر 🧠🎵</h2>
+        </div>
+
+        <div class="chat-messages" id="chatContainer">
+            <!-- الرسالة الترحيبية الافتتاحية المخصصة -->
+            <div class="message bot-message">انا عبد الرحمن سعد الصباغ تعالي لي في الصيدليه وهرقصلك رقص شرقي ولا صافينار</div>
+        </div>
+
+        <div class="chat-input-container">
+            <input type="text" id="userInput" class="chat-input" placeholder="اكتب أي رسالة هنا وشاهد الرد الحاسم..." onkeypress="handleKeyPress(event)">
+            <button class="send-btn" onclick="sendMessage()">إرسال</button>
+        </div>
+    </div>
+
+    <script>
+        function sendMessage() {
+            const inputField = document.getElementById('userInput');
+            const chatContainer = document.getElementById('chatContainer');
+            const userText = inputField.value.trim();
+
+            if (userText === "") return;
+
+            // 1. إظهار رسالة المستخدم
+            const userDiv = document.createElement('div');
+            userDiv.className = 'message user-message';
+            userDiv.innerText = userText;
+            chatContainer.appendChild(userDiv);
+
+            inputField.value = "";
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+
+            // 2. إظهار مؤشر الانتظار لمحاكاة التفكير الفكاهي
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'message typing-indicator';
+            typingDiv.id = 'typingIndicator';
+            typingDiv.innerText = "جاري التحقق من التفرغ...";
+            chatContainer.appendChild(typingDiv);
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+
+            // 3. الرد التلقائي الجديد والمعدل بناءً على طلبك
+            setTimeout(() => {
+                typingDiv.remove();
+
+                const botDiv = document.createElement('div');
+                botDiv.className = 'message bot-message';
+                botDiv.innerText = "انا في وضع رقص دلوقتي لواحد تاني برقص دلوقتي ومش فاضي تعالي كمان ساعه ونص وهرقصلك";
+
+                chatContainer.appendChild(botDiv);
+                chatContainer.scrollTop = chatContainer.scrollHeight;
+            }, 1000);
+        }
+
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+    </script>
+</body>
+</html>
